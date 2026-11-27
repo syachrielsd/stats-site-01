@@ -1,0 +1,158 @@
+/* style.css — Nusantara in Numbers. Deep-sea teal and warm sand with a
+   volcanic red accent: an original palette for an archipelago almanac.
+   System fonts only, so the site loads fast and works offline. */
+
+:root {
+  --ink: #1d2733;
+  --muted: #5b6a78;
+  --bg: #f6f3ec;
+  --card: #fffdf8;
+  --line: #ddd5c3;
+  --grid: #e3ddcd;
+  --accent: #0e7a5f;
+  --accent-dark: #0a5c48;
+  --accent-soft: #e2efe9;
+  --red: #c8501b;
+  --chart-a: #0e7a5f;
+  --chart-b: #c8501b;
+  --chart-c: #2456a6;
+  --chart-d: #b8860b;
+  --chart-e: #6d4fa1;
+  --chart-f: #8a97a5;
+  --chart-g: #2e8b9a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.5;
+}
+
+a { color: var(--accent-dark); }
+
+/* Header */
+.site-head {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px;
+  padding: 12px 20px;
+  background: var(--card);
+  border-bottom: 3px solid var(--accent);
+  position: sticky; top: 0; z-index: 5;
+}
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+.brand-mark {
+  width: 36px; height: 36px; border-radius: 9px;
+  background: var(--accent); color: #fff;
+  display: grid; place-items: center;
+  font-weight: 800; font-size: 20px;
+}
+.brand-text { font-weight: 700; font-size: 18px; }
+.brand-text em { font-style: normal; color: var(--accent-dark); }
+.site-nav { display: flex; flex-wrap: wrap; gap: 4px; margin-left: auto; }
+.nav-link {
+  text-decoration: none; color: var(--ink);
+  padding: 7px 11px; border-radius: 7px; font-size: 15px;
+}
+.nav-link:hover { background: var(--accent-soft); }
+.nav-link.active { background: var(--accent); color: #fff; font-weight: 600; }
+
+/* Page frame */
+.page { max-width: 1080px; margin: 0 auto; padding: 22px 18px 40px; }
+.kicker {
+  text-transform: uppercase; letter-spacing: 0.12em; font-size: 12px;
+  color: var(--red); font-weight: 700; margin: 0 0 6px;
+}
+h1 { font-size: 34px; line-height: 1.15; margin: 0 0 10px; }
+h2 { font-size: 21px; margin: 0 0 10px; }
+h3 { font-size: 17px; margin: 0 0 4px; }
+.intro { font-size: 17px; color: #37434f; max-width: 68ch; margin: 0 0 18px; }
+
+/* Hero + KPI cards */
+.hero { padding: 10px 0 4px; }
+.kpi-grid {
+  display: grid; gap: 12px; margin: 14px 0 20px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+.kpi {
+  display: flex; flex-direction: column; gap: 2px;
+  background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--accent);
+  border-radius: 10px; padding: 14px 16px; text-decoration: none; color: var(--ink);
+}
+.kpi:hover { border-top-color: var(--red); box-shadow: 0 3px 12px rgba(29, 39, 51, 0.10); }
+.kpi-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 700; }
+.kpi-value { font-size: 32px; font-weight: 800; line-height: 1.1; }
+.kpi-detail { font-size: 14px; }
+.kpi-delta { font-size: 13px; color: var(--accent-dark); font-weight: 600; }
+.kpi-source { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+/* Panels, charts, facts */
+.two-col { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; margin: 14px 0; }
+.panel {
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  padding: 18px; margin: 14px 0;
+}
+.panel p { max-width: 72ch; }
+.chart-card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  padding: 16px; margin: 0;
+}
+.chart-card figcaption p { margin: 0 0 8px; }
+.chart-note { color: #37434f; font-size: 14px; }
+.chart { width: 100%; display: block; }
+.chart-source, .fact-source { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
+.fact-grid {
+  display: grid; gap: 12px; margin: 14px 0;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+}
+.fact {
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  padding: 12px 14px; display: flex; flex-direction: column; gap: 2px;
+}
+.fact-label { font-size: 13px; color: var(--muted); font-weight: 600; }
+.fact-value { font-size: 19px; font-weight: 700; }
+.next-links, .releases, .source-list { margin: 6px 0 14px; padding-left: 20px; }
+.next-links li, .releases li, .source-list li { margin: 5px 0; }
+.src { color: var(--muted); font-size: 13px; }
+
+/* Segmented toggle */
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin-bottom: 12px; }
+.seg-btn {
+  border: 0; background: var(--card); color: var(--ink);
+  padding: 8px 16px; font-size: 14px; cursor: pointer; font: inherit;
+}
+.seg-btn.active { background: var(--accent); color: #fff; font-weight: 600; }
+
+/* Province table */
+.table-tools { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 8px; }
+.table-tools label { font-size: 14px; font-weight: 600; display: flex; flex-direction: column; gap: 4px; }
+.table-tools input, .table-tools select {
+  font: inherit; font-weight: 400; padding: 8px 10px;
+  border: 1px solid var(--line); border-radius: 7px; background: #fff; min-width: 190px;
+}
+.table-count { color: var(--muted); font-size: 14px; margin: 4px 0 10px; }
+.table-wrap { overflow-x: auto; }
+.prov-table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.prov-table th, .prov-table td { padding: 7px 9px; border-bottom: 1px solid var(--grid); text-align: left; white-space: nowrap; }
+.prov-table th { background: var(--accent-soft); }
+.prov-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Footer */
+.site-foot {
+  border-top: 1px solid var(--line); padding: 18px 20px 26px;
+  max-width: 1080px; margin: 0 auto; color: var(--muted); font-size: 14px;
+}
+.foot-small { font-size: 12px; }
+
+/* Phone layout */
+@media (max-width: 760px) {
+  .two-col { grid-template-columns: 1fr; }
+  h1 { font-size: 27px; }
+  .intro { font-size: 16px; }
+  .site-nav { margin-left: 0; }
+  .nav-link { padding: 6px 8px; font-size: 14px; }
+  .page { padding: 16px 12px 32px; }
+  .kpi-value { font-size: 28px; }
+}
